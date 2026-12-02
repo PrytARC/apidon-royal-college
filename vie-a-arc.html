@@ -23,292 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --white:#ffffff; --sky:#3E9BDC; --sky-deep:#2C7CB0; --sky-tint:#EEF7FD;
-    --red:#A6192E; --red-tint:#FBEEEF; --yellow:#F2A93B; --yellow-tint:#FEF6E9;
-    --black:#0A0A0A; --gray:#5B6470; --gray-line:#E7EAED;
-    --display:'Manrope', sans-serif; --body:'Source Sans 3', sans-serif;
-    --ease: cubic-bezier(.16,1,.3,1);
-    --surface:#ffffff;
-    --surface-2:#FAFBFC;
-    --text:#0A0A0A;
-  }
-  html[data-theme="dark"]{
-    --white:#12161C;
-    --sky-tint:#16232E;
-    --red-tint:#241416;
-    --black:#F5F7F9;
-    --gray:#9AA5B1;
-    --gray-line:#262C34;
-    --surface:#171B22;
-    --surface-2:#12161C;
-    --text:#F5F7F9;
-  }
-  html, body{transition:background .4s var(--ease), color .4s var(--ease);}
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{font-family:var(--body); color:var(--black); background:var(--white); line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:hidden; cursor:url('data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'32\' height=\'32\' viewBox=\'0 0 24 24\'><path fill=\'%233E9BDC\' stroke=\'%232C7CB0\' stroke-width=\'0.6\' d=\'M17.5 19H6.5a4.5 4.5 0 0 1-1.41-8.775 5 5 0 0 1 9.282-3.65A4.5 4.5 0 0 1 17.5 19Z\'/></svg>') 6 6, auto;}
-  a{color:inherit; text-decoration:none;}
-  .container{max-width:1180px; margin:0 auto; padding:0 32px;}
-  @media (max-width:640px){.container{padding:0 20px;}}
-  a:focus-visible, button:focus-visible{outline:2px solid var(--sky-deep); outline-offset:3px; border-radius:4px;}
-  @media (prefers-reduced-motion: reduce){*{animation-duration:.001ms !important; transition-duration:.001ms !important;}}
-  .reveal{opacity:0; transform:translateY(22px); transition:opacity .8s var(--ease), transform .8s var(--ease);}
-  .reveal.in{opacity:1; transform:translateY(0);}
-  .reveal-delay-1.in{transition-delay:.1s;} .reveal-delay-2.in{transition-delay:.2s;}
-
-  /* ---------- Theme toggle ---------- */
-  .theme-toggle{
-    width:38px; height:38px; border-radius:50%; border:1px solid var(--gray-line); background:var(--surface);
-    display:flex; align-items:center; justify-content:center; cursor:pointer; transition:.25s; flex:none;
-  }
-  .theme-toggle:hover{border-color:var(--sky);}
-  .theme-toggle svg{width:17px; height:17px; stroke:var(--black); stroke-width:1.6;}
-  .theme-toggle .moon{display:none;}
-  html[data-theme="dark"] .theme-toggle .sun{display:none;}
-  html[data-theme="dark"] .theme-toggle .moon{display:block;}
-
-  /* ---------- Dot-grid texture ---------- */
-  section{position:relative;}
-  section::before{
-    content:""; position:absolute; inset:0; z-index:0; pointer-events:none; opacity:.5;
-    background-image:radial-gradient(circle, var(--gray-line) 1px, transparent 1.4px);
-    background-size:26px 26px;
-    -webkit-mask-image:linear-gradient(180deg, transparent 0%, rgba(0,0,0,.6) 18%, rgba(0,0,0,.6) 82%, transparent 100%);
-    mask-image:linear-gradient(180deg, transparent 0%, rgba(0,0,0,.6) 18%, rgba(0,0,0,.6) 82%, transparent 100%);
-  }
-  section.citation::before, section.closing::before{opacity:.08; background-image:radial-gradient(circle, rgba(255,255,255,.5) 1px, transparent 1.4px);}
-  section > .container{position:relative; z-index:1;}
-
-  /* ---------- Marquee ---------- */
-  .marquee{
-    overflow:hidden; border-top:1px solid var(--gray-line); border-bottom:1px solid var(--gray-line);
-    padding:18px 0; background:var(--surface-2);
-  }
-  .marquee-track{
-    display:flex; align-items:center; white-space:nowrap; width:max-content;
-    animation:marqueeScroll 32s linear infinite;
-    font-family:var(--display); font-weight:600; font-size:13.5px; color:var(--gray); letter-spacing:.02em;
-  }
-  .marquee-track span{padding:0 6px;}
-  .marquee-track .dot{width:5px; height:5px; border-radius:50%; background:var(--sky); display:inline-block; margin:0 20px; flex:none;}
-  @keyframes marqueeScroll{from{transform:translateX(0);} to{transform:translateX(-50%);}}
-  .marquee:hover .marquee-track{animation-play-state:paused;}
-  header{position:fixed; top:40px; left:0; right:0; z-index:100; background:rgba(255,255,255,.7); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid transparent; transition:.4s var(--ease);}
-  header.scrolled{background:rgba(255,255,255,.92); border-bottom:1px solid var(--gray-line);}
-  nav{display:flex; align-items:center; justify-content:space-between; height:76px;}
-  .logo{font-family:var(--display); font-weight:700; font-size:18px; letter-spacing:-.01em; display:flex; align-items:center; gap:10px;}
-  .logo-mark{width:34px; height:34px; object-fit:contain; flex:none;}
-  .nav-links{display:flex; gap:32px; font-size:15px; font-weight:500;}
-  .nav-links a{color:var(--gray); transition:color .25s;}
-  .nav-links a:hover, .nav-links a.active{color:var(--black);}
-  .nav-cta{display:inline-flex; align-items:center; gap:8px; background:var(--sky); color:#fff; font-weight:600; font-size:14px; padding:11px 20px; border-radius:8px; border:none; cursor:pointer; transition:.25s;}
-  .nav-cta:hover{background:var(--sky-deep); transform:translateY(-1px);}
-  .burger{display:none; background:none; border:none; cursor:pointer;}
-  .burger span{display:block; width:24px; height:2px; background:var(--black); margin:5px 0;}
-  @media (max-width:860px){.nav-links{display:none;} .nav-cta{display:none;} .burger{display:block;}}
-
-  .page-hero{padding:170px 0 50px; background:linear-gradient(180deg, var(--sky-tint) 0%, var(--white) 100%);}
-  .breadcrumb{font-size:13px; color:var(--gray); margin-bottom:22px;}
-  .breadcrumb a{color:var(--sky-deep); font-weight:600;}
-  .eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--red); margin-bottom:20px;}
-  .eyebrow::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--yellow); flex:none;}
-  h1{font-family:var(--display); font-weight:700; font-size:clamp(32px,4.8vw,52px); line-height:1.1; letter-spacing:-.02em; margin-bottom:20px; max-width:700px;}
-  .page-hero p.lead{font-size:18px; color:var(--gray); max-width:600px;}
-
-  section{padding:90px 0 110px;}
-  @media (max-width:640px){section{padding:60px 0 80px;}}
-  .eyebrow-label{font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--sky-deep); margin-bottom:16px; display:block;}
-  h2{font-family:var(--display); font-weight:700; font-size:clamp(24px,3vw,32px); letter-spacing:-.015em; margin-bottom:36px;}
-
-  .hub-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:22px;}
-  @media (max-width:900px){.hub-grid{grid-template-columns:1fr;}}
-  .hub-card{display:block; border:1px solid var(--gray-line); border-radius:18px; padding:34px; transition:transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;}
-  .hub-card:hover{transform:translateY(-6px); box-shadow:0 22px 50px -20px rgba(10,10,10,.16); border-color:transparent;}
-  .hub-tag{display:inline-block; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:6px 12px; border-radius:20px; margin-bottom:20px;}
-  .hub-card.c1 .hub-tag{background:var(--sky-tint); color:var(--sky-deep);}
-  .hub-card.c1{
-    background-image:linear-gradient(160deg, rgba(44,124,176,.5), rgba(15,20,26,.68)), url('images/ghana-defile.jpg');
-    background-size:cover; background-position:center; color:#fff; border-color:transparent;
-  }
-  .hub-card.c1 p{color:rgba(255,255,255,.82);} .hub-card.c1 .hub-arrow{color:#fff;}
-  .hub-card.c2 .hub-tag{background:var(--yellow-tint); color:#8a6110;}
-  .hub-card.c2{
-    background-image:linear-gradient(160deg, rgba(242,169,59,.4), rgba(15,20,26,.68)), url('images/rentree-officielle.jpg');
-    background-size:cover; background-position:center; color:#fff; border-color:transparent;
-  }
-  .hub-card.c2 p{color:rgba(255,255,255,.82);} .hub-card.c2 .hub-arrow{color:#fff;}
-  .hub-card.c3 .hub-tag{background:var(--red-tint); color:var(--red);}
-  .hub-card h3{font-family:var(--display); font-weight:700; font-size:21px; margin-bottom:12px; letter-spacing:-.01em;}
-  .hub-card p{color:var(--gray); font-size:14.5px; margin-bottom:20px;}
-  .hub-arrow{display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:14px; color:var(--sky-deep);}
-  .hub-arrow svg{width:16px; height:16px; stroke-width:2; transition:transform .3s var(--ease);}
-  .hub-card:hover .hub-arrow svg{transform:translateX(4px);}
-
-  /* preview strip */
-  .preview-strip{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:60px;}
-  @media (max-width:760px){.preview-strip{grid-template-columns:repeat(2,1fr);}}
-  .preview-tile{aspect-ratio:1; border-radius:14px; position:relative; overflow:hidden;}
-  .preview-tile img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .5s var(--ease);}
-  .preview-tile:hover img{transform:scale(1.08);}
-  .preview-tile span{position:absolute; bottom:12px; left:14px; z-index:2; color:#fff; font-family:var(--display); font-weight:700; font-size:12.5px; text-shadow:0 2px 8px rgba(0,0,0,.6);}
-  .preview-tile::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 45%, rgba(10,15,20,.75) 100%);}
-
-  .closing{background-image:linear-gradient(160deg, rgba(44,124,176,.5), rgba(15,20,26,.68)), url('images/fanfare-equipe.jpg'); background-size:cover; background-position:center; color:#fff; text-align:center; padding:100px 0;}
-  .closing h2{color:#fff; text-shadow:0 2px 14px rgba(0,0,0,.55);}
-  .btn{display:inline-flex; align-items:center; gap:10px; padding:15px 28px; border-radius:9px; font-weight:600; font-size:15px; border:1.5px solid transparent; cursor:pointer; transition:.25s var(--ease);}
-  .btn-primary{background:var(--sky); color:#fff;}
-  .btn-primary:hover{background:var(--sky-deep); transform:translateY(-2px);}
-
-  footer{background:var(--surface); border-top:1px solid var(--gray-line); padding:70px 0 34px;}
-  .footer-top{display:flex; justify-content:space-between; gap:40px; flex-wrap:wrap; padding-bottom:50px;}
-  .footer-sig{max-width:420px;}
-  .footer-sig .sig1{font-family:var(--display); font-weight:700; font-size:19px; margin-bottom:10px;}
-  .footer-sig .sig2{color:var(--gray); font-size:14px; line-height:1.7;}
-  .footer-cols{display:flex; gap:64px; flex-wrap:wrap;}
-  .footer-col h5{font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--gray); margin-bottom:16px; font-weight:600;}
-  .footer-col a, .footer-col p{display:block; font-size:14.5px; color:var(--black); margin-bottom:10px;}
-  .footer-col a:hover{color:var(--sky-deep);}
-  .footer-bottom{border-top:1px solid var(--gray-line); padding-top:28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:13px; color:var(--gray);}
-
-  /* ---------- Mobile menu (fix) ---------- */
-  .mobile-only-cta{display:none;}
-  header.menu-open .nav-links{
-    display:flex !important; flex-direction:column; position:fixed; top:76px; left:0; right:0;
-    background:var(--surface); padding:8px 32px 20px; gap:0; border-bottom:1px solid var(--gray-line);
-    max-height:calc(100vh - 76px); overflow-y:auto; z-index:99;
-  }
-  header.menu-open .nav-links a{padding:15px 0; border-bottom:1px solid var(--gray-line); font-size:16px; color:var(--black);}
-  header.menu-open .mobile-only-cta{
-    display:block !important; margin-top:14px; background:var(--sky); color:#fff !important; text-align:center;
-    border-radius:8px; padding:14px 0 !important; border-bottom:none !important; font-weight:600;
-  }
-  .burger.is-open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-  .burger.is-open span:nth-child(2){opacity:0;}
-  .burger.is-open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-  .burger span{transition:.25s var(--ease);}
-
-  /* ---------- WhatsApp floating button ---------- */
-  .wa-float{
-    position:fixed; bottom:24px; right:24px; z-index:200;
-    width:56px; height:56px; border-radius:50%; background:#25D366;
-    display:flex; align-items:center; justify-content:center;
-    box-shadow:0 10px 26px -6px rgba(37,211,102,.55); transition:transform .25s var(--ease), box-shadow .25s;
-  }
-  .wa-float:hover{transform:scale(1.08); box-shadow:0 14px 30px -6px rgba(37,211,102,.65);}
-  .wa-float svg{width:28px; height:28px; fill:#fff;}
-  @media (max-width:640px){.wa-float{width:50px; height:50px; bottom:18px; right:18px;}}
-
-  /* ---------- Micro-interactions ---------- */
-
-  .btn:active, .nav-cta:active, .filter-btn:active, .tab-btn:active, .theme-toggle:active{
-    transform:scale(.95) !important;
-  }
-
-  .tilt-card{transition:transform .18s var(--ease), box-shadow .18s var(--ease); position:relative; overflow:hidden;}
-  .tilt-card::before{
-    content:""; position:absolute; inset:0; z-index:0; opacity:0; pointer-events:none;
-    background:radial-gradient(circle 320px at var(--mx,50%) var(--my,50%), rgba(62,155,220,.28), rgba(242,169,59,.08) 55%, transparent 75%);
-    transition:opacity .35s;
-  }
-  .tilt-card:hover::before{opacity:1;}
-  .tilt-card > *{position:relative; z-index:1;}
-
-  /* ---------- Back button ---------- */
-  .back-btn{
-    display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--gray);
-    background:none; border:none; cursor:pointer; margin-bottom:14px; padding:0; transition:color .2s;
-  }
-  .back-btn:hover{color:var(--sky-deep);}
-  .back-btn svg{width:15px; height:15px; stroke-width:2;}
-
-  /* ---------- Vertical rail ---------- */
-  .side-rail{
-    position:fixed; top:50%; right:18px; transform:translateY(-50%);
-    writing-mode:vertical-rl; text-orientation:mixed;
-    font-family:var(--display); font-weight:700; font-size:10px; letter-spacing:.08em; max-height:75vh;
-    color:var(--gray); z-index:60; user-select:none; pointer-events:none;
-    display:flex; align-items:center; gap:10px;
-  }
-  .side-rail span.sep{width:1px; height:14px; background:var(--gray-line); display:inline-block;}
-  @media (max-width:900px){ .side-rail{display:none;} }
-
-  /* ---------- Hero letter watermark ---------- */
-  .hero-watermark{
-    position:absolute; top:50%; right:2%; transform:translateY(-50%);
-    font-family:var(--display); font-weight:800; font-size:min(42vw, 480px);
-    line-height:1; color:var(--sky-deep); opacity:.045; z-index:0;
-    pointer-events:none; user-select:none;
-    animation:watermarkBreathe 9s ease-in-out infinite;
-  }
-  @keyframes watermarkBreathe{0%,100%{transform:translateY(-50%) scale(1);} 50%{transform:translateY(-50%) scale(1.035);}}
-  .page-hero .container{position:relative; z-index:1;}
-  @media (max-width:760px){.hero-watermark{display:none;}}
-
-  /* ---------- Word-stagger title animation ---------- */
-  .word-split{display:inline-block; overflow:hidden; vertical-align:top;}
-  .word-split .w{display:inline-block; opacity:0; transform:translateY(0.4em); transition:opacity .5s var(--ease), transform .5s var(--ease);}
-  .word-split.in .w{opacity:1; transform:translateY(0);}
-
-  /* ---------- Social icons ---------- */
-  .social-icon{
-    width:36px; height:36px; border-radius:50%; border:1.5px solid var(--gray-line);
-    display:flex; align-items:center; justify-content:center; color:var(--gray);
-    transition:.25s var(--ease);
-  }
-  .social-icon svg{width:16px; height:16px;}
-  .social-icon:hover{background:var(--sky); border-color:var(--sky); color:#fff; transform:translateY(-2px);}
-
-  /* ---------- Hero 2-column with real photo ---------- */
-  .hero-2col{display:grid; grid-template-columns:1.15fr .85fr; gap:50px; align-items:center;}
-  @media (max-width:860px){.hero-2col{grid-template-columns:1fr;}}
-  .hero-photo{border-radius:10px; padding:5px; height:340px; background:linear-gradient(135deg, var(--sky) 0%, var(--sky-deep) 45%, var(--red) 75%, var(--yellow) 100%); box-shadow:0 30px 60px -24px rgba(10,15,20,.3);}
-  .hero-photo img{width:100%; height:100%; object-fit:cover; border-radius:6px;}
-  @media (max-width:860px){.hero-photo{height:220px; order:-1;}}
-  .hero-photo img{width:100%; height:100%; object-fit:cover;}
-
-
-  a, button, [role="button"], input[type="submit"], .nav-cta, .filter-btn, .tab-btn, .back-btn, .theme-toggle, .social-icon, .g-tile, .hub-card, .doc-card, .wa-float {cursor:url('data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'36\' height=\'36\' viewBox=\'0 0 24 24\'><path fill=\'%23A6192E\' stroke=\'%23861523\' stroke-width=\'0.6\' d=\'M17.5 19H6.5a4.5 4.5 0 0 1-1.41-8.775 5 5 0 0 1 9.282-3.65A4.5 4.5 0 0 1 17.5 19Z\'/></svg>') 7 7, pointer !important;}
-
-  .marquee-top{
-    position:fixed; top:0; left:0; right:0; z-index:110;
-    border:none; margin:0; padding:11px 0;
-    background:linear-gradient(90deg, var(--sky-deep) 0%, var(--sky) 45%, var(--red) 72%, #c9860f 100%);
-  }
-  .marquee-top .marquee-track{color:#fff; font-size:12.5px;}
-  .marquee-top .marquee-track .dot{background:#fff; opacity:.8;}
-
-  .side-rail .word{position:relative; padding:2px 10px; cursor:default; transition:color .3s, transform .3s;}
-  .side-rail .word.rail-discipline::before{
-    content:""; position:absolute; left:-2px; top:0; bottom:0; width:2px; background:var(--red);
-    transform:scaleY(0); transform-origin:top; transition:transform .35s var(--ease);
-  }
-  .side-rail .word.rail-discipline:hover::before{transform:scaleY(1);}
-  .side-rail .word.rail-discipline:hover{color:var(--red);}
-  .side-rail .word.rail-rigueur::after{
-    content:""; position:absolute; left:-2px; top:0; width:2px; height:0; background:var(--sky-deep);
-    transition:height .5s var(--ease);
-  }
-  .side-rail .word.rail-rigueur:hover::after{height:100%;}
-  .side-rail .word.rail-rigueur:hover{color:var(--sky-deep);}
-  .side-rail .word.rail-humilite{transition:transform .4s var(--ease), color .4s, opacity .4s;}
-  .side-rail .word.rail-humilite:hover{transform:translateX(6px); opacity:.6;}
-
-  .btn-primary{position:relative; overflow:hidden;}
-  .btn-primary::after{
-    content:""; position:absolute; top:0; left:-60%; width:40%; height:100%;
-    background:linear-gradient(120deg, transparent, rgba(255,255,255,.55), transparent);
-    transform:skewX(-20deg);
-  }
-  .btn-primary:hover::after{animation:btnShine .9s ease;}
-  @keyframes btnShine{from{left:-60%;} to{left:130%;}}
-
-  .tilt-card::after{
-    content:""; position:absolute; top:0; left:0; right:0; height:3px; z-index:2;
-    background:linear-gradient(90deg, var(--sky) 0%, var(--sky-deep) 50%, var(--red) 80%, var(--yellow) 100%);
-  }
-</style>
+<link rel="stylesheet" href="css/vie-a-arc.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -319,7 +34,7 @@
   "url": "https://www.apidonroyalcollege.com/",
   "logo": "https://www.apidonroyalcollege.com/images/logo-arc-transparent.png",
   "image": "https://www.apidonroyalcollege.com/images/portail-arc.jpg",
-  "telephone": ["+22670189027", "+22665585209"],
+  "telephone": "+22665585209",
   "email": "apidonroyalcp@gmail.com",
   "address": {
     "@type": "PostalAddress",
@@ -339,39 +54,17 @@
   ]
 }
 </script>
-<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "xkuoo5byr2");
-</script>
+
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b2fed87c623746898a1de2b3bf0a6859"}'></script>
 <!-- End Cloudflare Web Analytics -->
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/motion.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Aller au contenu</a>
 
-  <div class="marquee marquee-top">
-    <div class="marquee-track">
-      <span>Discipline</span><span class="dot"></span>
-      <span>Rigueur</span><span class="dot"></span>
-      <span>Humilité</span><span class="dot"></span>
-      <span>Depuis 2018</span><span class="dot"></span>
-      <span>Loumbila, Ouagadougou</span><span class="dot"></span>
-      <span>Immersion annuelle au Ghana</span><span class="dot"></span>
-      <span>Partenaire. Great Victory Academy</span><span class="dot"></span>
-      <span>Discipline</span><span class="dot"></span>
-      <span>Rigueur</span><span class="dot"></span>
-      <span>Humilité</span><span class="dot"></span>
-      <span>Depuis 2018</span><span class="dot"></span>
-      <span>Loumbila, Ouagadougou</span><span class="dot"></span>
-      <span>Immersion annuelle au Ghana</span><span class="dot"></span>
-      <span>Partenaire. Great Victory Academy</span><span class="dot"></span>
-    </div>
-  </div>
-
-<header id="siteHeader">
+  <header id="siteHeader">
   <div class="container">
     <nav>
       <a href="index.html" class="logo"><picture><source srcset="images/logo-arc-transparent.webp" type="image/webp"><source srcset="images/logo-arc-transparent.png" type="image/png"><img src="images/logo-arc-transparent.png" width="500" height="500" alt="Logo Apidon Royal College" class="logo-mark" style="border:none; object-fit:contain;"></picture>Apidon Royal College</a>
@@ -397,12 +90,12 @@
 <div class="side-rail" aria-hidden="true">
   <span class="word rail-discipline">DISCIPLINE</span><span class="sep"></span><span class="word rail-rigueur">RIGUEUR</span><span class="sep"></span><span class="word rail-humilite">HUMILITÉ</span>
 </div>
-<main>
+<main id="main">
 
   <section class="page-hero">
     <div class="container hero-2col">
       <div>
-      <button class="back-btn" onclick="history.back()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 18l-6-6 6-6"/></svg>Retour</button>
+      <button class="back-btn" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 18l-6-6 6-6"/></svg>Retour</button>
       <a href="index.html" class="back-btn" style="margin-left:16px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>Accueil</a>
       <div class="breadcrumb"><a href="index.html">Accueil</a> · Vie à ARC</div>
       <span class="eyebrow">Apprendre autrement</span>
@@ -449,10 +142,26 @@
 
       <div class="preview-strip">
         <div class="preview-tile"><picture><source srcset="images/atelier-soudure-professeur.webp" type="image/webp"><source srcset="images/atelier-soudure-professeur.jpg" type="image/jpeg"><img src="images/atelier-soudure-professeur.jpg" width="1079" height="1439" alt="Ateliers techniques" loading="lazy"></picture><span>Ateliers</span></div>
-        <div class="preview-tile"><picture><source srcset="images/ghana-arrivee-centre-luther-king.webp" type="image/webp"><source srcset="images/ghana-arrivee-centre-luther-king.jpg" type="image/jpeg"><img src="images/ghana-arrivee-centre-luther-king.jpg" width="1024" height="768" alt="Immersion au Ghana" loading="lazy"></picture><span>Ghana</span></div>
+        <div class="preview-tile"><picture><source srcset="images/ghana-arrivee-centre-luther-king.webp" type="image/webp"><source srcset="images/ghana-arrivee-centre-luther-king.jpg" type="image/jpeg"><img src="images/ghana-arrivee-centre-luther-king.jpg" width="1024" height="768" alt="Arrivée des élèves au centre Martin Luther King lors de l'immersion au Ghana" loading="lazy"></picture><span>Ghana</span></div>
         <div class="preview-tile"><picture><source srcset="images/troupe-chevaliers-leader-portrait.webp" type="image/webp"><source srcset="images/troupe-chevaliers-leader-portrait.jpg" type="image/jpeg"><img src="images/troupe-chevaliers-leader-portrait.jpg" width="1600" height="1066" alt="Jagama Kello" loading="lazy"></picture><span>Jagama Kello</span></div>
         <div class="preview-tile"><picture><source srcset="images/internat-preparation-sortie.webp" type="image/webp"><source srcset="images/internat-preparation-sortie.jpg" type="image/jpeg"><img src="images/internat-preparation-sortie.jpg" width="960" height="540" alt="Internat" loading="lazy"></picture><span>Internat</span></div>
       </div>
+    </div>
+  </section>
+
+  <!-- AVANT APRES -->
+  <section class="ba-section" id="de-la-rentree-a-la-cloture">
+    <div class="container">
+      <span class="eyebrow-label">Une année à ARC</span>
+      <h2 class="reveal">De la rentrée à la cérémonie de clôture.</h2>
+      <p class="reveal">Faites glisser pour comparer le début de l'année et sa conclusion.</p>
+      <div class="ba" role="group" aria-label="Comparaison entre la rentrée officielle et la cérémonie de clôture">
+        <div class="ba-before"><picture><source srcset="images/rentree-officielle.webp" type="image/webp"><img src="images/rentree-officielle.jpg" alt="Rentrée officielle à Apidon Royal College" loading="lazy" decoding="async" width="1080" height="720"></picture></div>
+        <div class="ba-after"><picture><source srcset="images/ceremonie-cloture-defile.webp" type="image/webp"><img src="images/ceremonie-cloture-defile.jpg" alt="Défilé lors de la cérémonie de clôture à Apidon Royal College" loading="lazy" decoding="async" width="1080" height="720"></picture></div>
+        <span class="ba-tag l">Rentrée</span><span class="ba-tag r">Clôture</span>
+        <button class="ba-handle" type="button" role="slider" aria-label="Curseur de comparaison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="ba-knob">&lt;&gt;</span></button>
+      </div>
+      <p class="ba-hint">Utilisez aussi les flèches du clavier.</p>
     </div>
   </section>
 
@@ -500,8 +209,10 @@
           <h5>Contact</h5>
           <a href="contact.html">Nous contacter</a>
           <p>Entrée de Loumbila, contournement de la SND</p>
-          <a href="tel:+22670189027">+226 70 18 90 27</a>
+          <a href="tel:+22665585209">+226 65 58 52 09</a>
           <a href="mailto:apidonroyalcp@gmail.com">apidonroyalcp@gmail.com</a>
+          <a href="mentions-legales.html">Mentions légales</a>
+          <a href="#" data-cookie-prefs>Gérer les cookies</a>
         </div>
       </div>
     </div>
@@ -522,231 +233,22 @@
   </div>
 </footer>
 
-<script>
+<script src="js/vie-a-arc-1.js" defer></script>
 
-  const header = document.getElementById('siteHeader');
-  window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 20), {passive:true});
-  const io = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.15});
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  const burger = document.querySelector('.burger');
-  const siteHeader = document.getElementById('siteHeader');
-  if (burger && siteHeader) {
-    burger.setAttribute('aria-label', 'Ouvrir le menu');
-    burger.setAttribute('aria-expanded', 'false');
-    burger.addEventListener('click', () => {
-      const isOpen = siteHeader.classList.toggle('menu-open');
-      burger.classList.toggle('is-open', isOpen);
-      burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    });
-    document.querySelectorAll('.nav-links a, .mobile-only-cta').forEach(link => {
-      link.addEventListener('click', () => {
-        siteHeader.classList.remove('menu-open');
-        burger.classList.remove('is-open');
-        burger.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
-
-  /* Theme toggle (in-memory only, resets on reload) */
-  const themeToggle = document.getElementById('themeToggle');
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      const html = document.documentElement;
-      const isDark = html.getAttribute('data-theme') === 'dark';
-      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
-    });
-  }
-
-
-  /* Word-by-word title reveal */
-  function splitWords(el){
-    if (el.dataset.split) return;
-    el.dataset.split = "1";
-    const words = el.textContent.trim().split(/\s+/);
-    el.innerHTML = words.map((w,i) => `<span class="w" style="transition-delay:${i*70}ms">${w}</span>`).join(' ');
-    el.classList.add('word-split');
-  }
-  const titleTargets = document.querySelectorAll('h1, .page-hero h1, main section h2');
-  titleTargets.forEach(splitWords);
-  const titleObserver = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); titleObserver.unobserve(e.target); } });
-  }, {threshold:0.3});
-  titleTargets.forEach(el => titleObserver.observe(el));
-</script>
-
-<a href="https://wa.me/22670189027" target="_blank" rel="noopener" class="wa-float" aria-label="Contacter sur WhatsApp">
+<a href="https://wa.me/22665585209" target="_blank" rel="noopener" class="wa-float" aria-label="Contacter sur WhatsApp">
   <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.51 3.62 1.4 5.12L2 22l5.15-1.35a9.85 9.85 0 0 0 4.89 1.28h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.02c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.79-4.17-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.15.12.33.02.53-.1.2-.15.32-.29.49-.14.17-.3.38-.43.51-.14.14-.29.29-.12.58.16.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.34 1.44.3.14.47.12.65-.07.18-.19.75-.87.96-1.17.2-.3.4-.24.66-.14.27.09 1.7.8 1.99.95.29.14.48.22.55.34.07.13.07.72-.17 1.4Z"/></svg>
 </a>
 <!-- Assistant ARC : bulle de chat flottante, FAQ à réponses préécrites (sans IA, gratuit). Bloc à coller juste avant </body> sur chaque page. -->
-<style>
-  #arc-chat-launcher{
-    position:fixed;
-    bottom:22px;
-    right:22px;
-    width:62px;
-    height:62px;
-    border-radius:50%;
-    background:linear-gradient(135deg, #152a63, #5b9bd5);
-    border:2px solid #e8ab2e;
-    box-shadow:0 8px 24px rgba(18,35,63,0.35);
-    cursor:pointer;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    z-index:9998;
-    padding:8px;
-  }
-  #arc-chat-launcher img{
-    width:100%;
-    height:100%;
-    object-fit:contain;
-  }
-  #arc-chat-launcher .arc-chat-close-icon{
-    display:none;
-    color:#fff;
-    font-family:Arial, sans-serif;
-    font-size:26px;
-    line-height:1;
-  }
-  #arc-chat-launcher.arc-chat-open .arc-chat-badge-icon{display:none;}
-  #arc-chat-launcher.arc-chat-open .arc-chat-close-icon{display:block;}
-  #arc-chat-widget{
-    position:fixed;
-    bottom:96px;
-    right:22px;
-    width:370px;
-    max-width:calc(100vw - 32px);
-    background:#fff;
-    border-radius:14px;
-    box-shadow:0 12px 40px rgba(18,35,63,0.28);
-    overflow:hidden;
-    display:none;
-    flex-direction:column;
-    height:560px;
-    max-height:calc(100vh - 140px);
-    z-index:9999;
-  }
-  #arc-chat-widget.arc-chat-open{display:flex;}
-  #arc-chat-widget .arc-chat-header{
-    background:linear-gradient(120deg, #152a63, #1e3a7a 60%, #5b9bd5);
-    color:#fff;
-    padding:18px 20px;
-    display:flex;
-    align-items:center;
-    gap:12px;
-    border-bottom:3px solid #e8ab2e;
-    margin:0;
-  }
-  #arc-chat-widget .arc-chat-badge{
-    width:42px;height:42px;
-    display:flex;align-items:center;justify-content:center;
-    flex-shrink:0;
-  }
-  #arc-chat-widget .arc-chat-badge img{
-    width:100%;
-    height:100%;
-    object-fit:contain;
-  }
-  #arc-chat-widget .arc-chat-titles{font-family:Arial, sans-serif;}
-  #arc-chat-widget .arc-chat-name{font-weight:600;font-size:15px;color:#fff;}
-  #arc-chat-widget .arc-chat-sub{font-size:12px;color:#c9d3e0;margin-top:2px;}
-  #arc-chat-widget .arc-chat-messages{
-    flex:1;
-    padding:18px;
-    overflow-y:auto;
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-    background:#eef4fb;
-    margin:0;
-  }
-  #arc-chat-widget .arc-chat-msg{
-    max-width:82%;
-    padding:11px 14px;
-    border-radius:12px;
-    font-family:Arial, sans-serif;
-    font-size:14px;
-    line-height:1.5;
-    margin:0;
-  }
-  #arc-chat-widget .arc-chat-msg.arc-chat-bot{
-    background:#fff;
-    color:#1f2430;
-    align-self:flex-start;
-    border:1px solid #e6e1d6;
-    border-bottom-left-radius:3px;
-  }
-  #arc-chat-widget .arc-chat-msg.arc-chat-user{
-    background:#152a63;
-    color:#fff;
-    align-self:flex-end;
-    border-bottom-right-radius:3px;
-  }
-  #arc-chat-widget .arc-chat-quick{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-    padding:0 18px 12px;
-    background:#eef4fb;
-    margin:0;
-  }
-  #arc-chat-widget .arc-chat-quick button{
-    font-family:Arial, sans-serif;
-    font-size:12.5px;
-    border:1px solid #e8ab2e;
-    color:#152a63;
-    background:#fff;
-    padding:7px 12px;
-    border-radius:20px;
-    cursor:pointer;
-  }
-  #arc-chat-widget .arc-chat-quick button:hover{background:#fbf3e3;}
-  #arc-chat-widget .arc-chat-inputbar{
-    display:flex;
-    gap:8px;
-    padding:14px;
-    border-top:1px solid #e6e1d6;
-    background:#fff;
-    margin:0;
-  }
-  #arc-chat-widget .arc-chat-inputbar input{
-    flex:1;
-    border:1px solid #d7d2c4;
-    border-radius:20px;
-    padding:10px 16px;
-    font-family:Arial, sans-serif;
-    font-size:14px;
-    outline:none;
-  }
-  #arc-chat-widget .arc-chat-inputbar input:focus{border-color:#e8ab2e;}
-  #arc-chat-widget .arc-chat-inputbar button{
-    background:#152a63;
-    color:#fff;
-    border:none;
-    border-radius:20px;
-    padding:0 18px;
-    font-family:Arial, sans-serif;
-    font-weight:600;
-    font-size:14px;
-    cursor:pointer;
-  }
-  #arc-chat-widget .arc-chat-inputbar button:disabled{opacity:0.5;cursor:default;}
-  @media (max-width:480px){
-    #arc-chat-widget{ right:16px; bottom:88px; }
-    #arc-chat-launcher{ right:16px; bottom:16px; }
-  }
-</style>
+<link rel="stylesheet" href="css/chatbot.css">
 
 <div id="arc-chat-launcher">
-  <img class="arc-chat-badge-icon" src="/images/logo-arc-transparent.png" alt="Ouvrir l'assistant ARC" />
+  <img class="arc-chat-badge-icon" width="500" height="500" src="/images/logo-arc-transparent.png" alt="Ouvrir l'assistant ARC" />
   <span class="arc-chat-close-icon">&times;</span>
 </div>
 
 <div id="arc-chat-widget">
   <div class="arc-chat-header">
-    <div class="arc-chat-badge"><img src="/images/logo-arc-transparent.png" alt="Logo ARC" /></div>
+    <div class="arc-chat-badge"><img width="500" height="500" src="/images/logo-arc-transparent.png" alt="Logo ARC" /></div>
     <div class="arc-chat-titles">
       <div class="arc-chat-name">Assistant Apidon Royal College</div>
       <div class="arc-chat-sub">Répond aux questions sur l'école</div>
@@ -771,271 +273,10 @@
   </div>
 </div>
 
-<script>
-(function(){
-  // Base de réponses préécrites. Pas d'IA, pas de clé API, gratuit.
-  // Pour ajouter ou modifier une réponse : ajoute un objet avec des mots-clés et un texte.
-  var FAQ = [
-    {
-      keywords: ["apidon", "arc", "presentation", "presente", "c'est quoi l'ecole", "c'est quoi arc", "vision", "mission", "objectif"],
-      reply: "Apidon Royal College (ARC) est un prytanée civil bilingue avec internat, situé à Loumbila près de Ouagadougou. Sa vocation est de former des jeunes solides sur trois piliers, toujours dans cet ordre : Discipline, Rigueur, Humilité. L'objectif n'est pas seulement de faire réussir des examens, mais de construire des citoyens capables d'écrire le changement, de construire le futur et de bâtir la nation."
-    },
-    {
-      keywords: ["pmk", "prytanee militaire", "militaire de kadiogo", "arc et pmk", "difference pmk"],
-      reply: "Apidon Royal College n'est pas le PMK. ARC est un prytanée civil, pas un établissement militaire : c'est une école privée bilingue avec internat, gérée par une administration civile. Le vocabulaire militaire que vous pouvez croiser (tenue d'exercice, discipline, rangers) fait partie de la formation civique et patriotique des PrytARC, mais ARC reste un établissement scolaire civil, avec un projet pédagogique propre. Pour toute question de distinction avec d'autres établissements, contactez directement l'école."
-    },
-    {
-      keywords: ["test d'admission", "test admission", "vif", "scpei", "evaluation", "test psychologique", "test de niveau", "tri", "selection", "selectionner"],
-      reply: "À ARC, le test d'admission ne sert pas à trier les candidats mais à mieux connaître le futur PrytARC pour l'accompagner. Il comporte trois volets : un test de niveau scolaire (pour adapter l'accompagnement pédagogique), un test psychologique VIF (intelligence et aptitudes cognitives) et un test psychologique SCPEI (profil émotionnel, social et comportemental). Chaque évaluation est le point de départ d'un parcours de transformation, pas un couperet."
-    },
-    {
-      keywords: ["rentree", "reprise des cours", "debut d'annee", "quand commence"],
-      reply: "Les dates de rentrée sont annoncées sur la page Actualités du site. Pour une confirmation précise, le plus sûr est de contacter directement l'école."
-    },
-    {
-      keywords: ["admission", "inscription", "inscrire", "condition", "candidat", "postuler", "dossier d'inscription"],
-      reply: "Les admissions se font en plusieurs étapes : dépôt du dossier, test d'admission (niveau scolaire, VIF, SCPEI), puis décision. Vous trouverez la composition exacte du dossier et les documents à télécharger sur la page Centre de ressources, ou en détail sur la page Admissions."
-    },
-    {
-      keywords: ["prytarc", "statut"],
-      reply: "Les élèves d'Apidon Royal College sont appelés PrytARC. Ce statut reflète l'appartenance au prytanée civil et l'engagement dans les trois piliers de l'école."
-    },
-    {
-      keywords: ["pilier", "discipline", "rigueur", "humilite", "valeur"],
-      reply: "Apidon Royal College repose sur trois piliers, toujours dans cet ordre : Discipline, Rigueur, Humilité. Ils structurent la vie académique et la vie quotidienne des élèves."
-    },
-    {
-      keywords: ["internat", "hebergement", "loger", "dortoir", "vie a l'internat"],
-      reply: "Apidon Royal College est un prytanée civil avec internat. Les élèves y vivent un cadre structuré qui les prépare à l'autonomie et à la vie en collectivité."
-    },
-    {
-      keywords: ["ghana", "immersion", "gva", "voyage", "sortie internationale"],
-      reply: "Une immersion annuelle a lieu au Ghana, au GVA. C'est un temps fort du parcours PrytARC, hors du campus habituel."
-    },
-    {
-      keywords: ["ludin", "emploi du temps", "rythme", "programme journalier"],
-      reply: "La vie scolaire à Apidon Royal College suit un rythme appelé LUDIN. Pour le détail heure par heure, consultez la page Vie scolaire du site."
-    },
-    {
-      keywords: ["contact", "telephone", "email", "mail", "adresse", "joindre", "appeler", "whatsapp"],
-      reply: "Vous pouvez joindre Apidon Royal College par WhatsApp au +226 65 58 52 09 ou par email à apidonroyalcp@gmail.com. Toutes les coordonnées sont aussi sur la page Contact du site."
-    },
-    {
-      keywords: ["frais", "prix", "cout", "tarif", "scolarite", "payer", "combien"],
-      reply: "Les frais de scolarité sont de 200 000 FCFA pour tous les niveaux, de la 6ème à la Terminale, en versement unique. Les frais d'internat et de formation militaire, civique et patriotique sont de 800 000 FCFA (6ème, 5ème, 4ème, 2nde, 1ère) ou 900 000 FCFA (3ème, Tle), payables en plusieurs versements. Le détail complet des modalités de paiement est disponible en téléchargement sur la page Centre de ressources."
-    },
-    {
-      keywords: ["fondateur", "fonde", "president", "nacro", "directeur"],
-      reply: "Apidon Royal College a été fondé par le Dr Gambetta Aboubakar Nacro. Vous pouvez lire son message complet sur la page Le mot du Président."
-    },
-    {
-      keywords: ["situe", "localisation", "campus", "loumbila", "adresse du campus"],
-      reply: "Apidon Royal College se trouve à Loumbila, près de Ouagadougou, au Burkina Faso."
-    },
-    {
-      keywords: ["bilingue", "langue", "anglais", "francais"],
-      reply: "Apidon Royal College est un établissement bilingue, l'enseignement se fait en français et en anglais."
-    },
-    {
-      keywords: ["reinscription", "reinscri", "renouveler", "annee prochaine"],
-      reply: "Les informations pour poursuivre l'année suivante à Apidon Royal College sont détaillées sur la page Réinscriptions du site."
-    },
-    {
-      keywords: ["atelier", "mecanique", "soudure", "menuiserie", "technique", "manuel"],
-      reply: "Les élèves participent à des ateliers techniques (mécanique, soudure, menuiserie). Vous trouverez des photos et le détail de ces activités sur les pages Vie scolaire et Galerie du site."
-    },
-    {
-      keywords: ["galerie", "photo", "image"],
-      reply: "La galerie photos du site montre le campus, les ateliers et la vie des élèves au quotidien. Retrouvez la page Galerie dans le menu du site."
-    },
-    {
-      keywords: ["actualite", "actu", "nouvelle", "news"],
-      reply: "Les dernières nouvelles d'Apidon Royal College sont publiées sur la page Actualités du site."
-    },
-    {
-      keywords: ["document", "brochure", "telecharger", "fourniture", "liste", "trousseau", "tenue scolaire"],
-      reply: "La liste des fournitures et tenues, le trousseau du prytane, le dossier d'inscription et les frais détaillés sont disponibles en téléchargement sur la page Centre de ressources. Un email ou un numéro WhatsApp vous sera demandé pour recevoir le document."
-    },
-    {
-      keywords: ["temoignage", "avis", "parent", "ancien"],
-      reply: "Les témoignages d'élèves, d'anciens élèves et de partenaires sont réunis sur la page Témoignages du site."
-    },
-    {
-      keywords: ["parcours du combattant", "sport", "activite physique"],
-      reply: "La vie scolaire inclut des activités comme le parcours du combattant et diverses activités physiques. Retrouvez le détail sur la page Vie scolaire."
-    },
-    {
-      keywords: ["uniforme", "tenue", "beret"],
-      reply: "Les PrytARC portent un uniforme avec béret, symbole de leur appartenance à Apidon Royal College. Le détail des tenues et le trousseau complet sont sur la page Centre de ressources."
-    },
-    {
-      keywords: ["niveau", "classe", "age", "cycle"],
-      reply: "Apidon Royal College accueille les élèves de la 6ème à la Terminale. Pour le détail par niveau, consultez la page Admissions ou contactez directement l'école."
-    },
-    {
-      keywords: ["visite", "visiter", "portes ouvertes", "rendez vous"],
-      reply: "Pour organiser une visite du campus, le plus simple est de contacter directement l'école via la page Contact."
-    },
-    {
-      keywords: ["repas", "restauration", "mange", "nourriture", "cantine", "alimentation"],
-      reply: "En internat, la restauration des élèves est assurée sur place par l'école. Pour le détail des repas et des régimes particuliers, contactez directement l'équipe d'Apidon Royal College."
-    },
-    {
-      keywords: ["sante", "infirmerie", "medical", "malade", "urgence medicale"],
-      reply: "L'école assure un suivi de la santé des élèves en internat. Pour les questions médicales précises (protocole, allergies, contacts d'urgence), merci de contacter directement l'école via la page Contact."
-    },
-    {
-      keywords: ["partenaire", "partenariat", "great victory academy", "collaboration"],
-      reply: "Apidon Royal College entretient des partenariats, notamment avec Great Victory Academy. Pour le détail de ces collaborations, consultez la page Actualités ou contactez l'école."
-    },
-    {
-      keywords: ["discipline", "sanction", "reglement", "regle", "puni"],
-      reply: "La discipline est l'un des trois piliers de l'école (avec Rigueur et Humilité). Pour le règlement intérieur détaillé, contactez directement l'équipe d'Apidon Royal College."
-    },
-    {
-      keywords: ["reseaux sociaux", "instagram", "facebook", "tiktok", "linkedin", "suivre"],
-      reply: "Apidon Royal College est présent sur Instagram, Facebook, TikTok et LinkedIn. Les liens sont généralement accessibles depuis le pied de page du site."
-    }
-  ];
-
-  var FALLBACK = "Je n'ai pas de réponse préécrite pour cette question. Merci de consulter la page Contact du site pour joindre directement l'équipe d'Apidon Royal College, elle pourra vous répondre précisément.";
-
-  var GREETING_REPLY = "Bonjour. Choisissez une question ci-dessous ou décrivez ce que vous cherchez (admissions, internat, contact, etc.).";
-  var THANKS_REPLY = "Avec plaisir. N'hésitez pas si vous avez d'autres questions.";
-
-  // Retire les accents et met en minuscules, pour que "école" et "ecole" soient traités pareil.
-  function normalize(str){
-    return str
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9\s]/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-  }
-
-  var STOPWORDS = ["de","du","des","la","le","les","un","une","et","a","au","aux",
-    "en","dans","pour","sur","qui","que","quoi","koi","c","est","vous","etes","moi","je",
-    "tu","il","elle","on","nous","ils","se","ce","cette","ces","mon","ma","mes","votre",
-    "vos","son","sa","ses","avec","sans"];
-
-  // Distance de Levenshtein simplifiée, pour tolérer une petite faute de frappe
-  // sur les mots un peu longs (ex : "admision" reconnu comme "admission").
-  function closeEnough(word, keyword){
-    if(word === keyword) return true;
-    if(word.length < 4 || keyword.length < 5) return false; // trop courts, risque de faux positif
-    if(word.indexOf(keyword) === 0 || keyword.indexOf(word) === 0) return true;
-    if(Math.abs(word.length - keyword.length) > 2) return false;
-
-    var a = word, b = keyword;
-    var m = a.length, n = b.length;
-    var dp = [];
-    for(var i = 0; i <= m; i++){ dp.push([i]); }
-    for(var j = 0; j <= n; j++){ dp[0][j] = j; }
-    for(i = 1; i <= m; i++){
-      for(j = 1; j <= n; j++){
-        if(a[i-1] === b[j-1]){
-          dp[i][j] = dp[i-1][j-1];
-        } else {
-          dp[i][j] = 1 + Math.min(dp[i-1][j-1], dp[i-1][j], dp[i][j-1]);
-        }
-      }
-    }
-    return dp[m][n] <= 1;
-  }
-
-  var GREETING_WORDS = ["bonjour", "bonsoir", "salut", "hello", "coucou"];
-  var THANKS_WORDS = ["merci", "thanks", "top", "parfait"];
-
-  function findReply(text){
-    var normalized = normalize(text);
-    var words = normalized.split(' ').filter(function(w){
-      return w.length > 0 && STOPWORDS.indexOf(w) === -1;
-    });
-
-    if(words.length <= 2){
-      for(var g = 0; g < GREETING_WORDS.length; g++){
-        if(words.indexOf(GREETING_WORDS[g]) !== -1) return GREETING_REPLY;
-      }
-      for(var t = 0; t < THANKS_WORDS.length; t++){
-        if(words.indexOf(THANKS_WORDS[t]) !== -1) return THANKS_REPLY;
-      }
-    }
-
-    var bestScore = 0;
-    var bestReply = null;
-
-    for(var i = 0; i < FAQ.length; i++){
-      var entry = FAQ[i];
-      var score = 0;
-      for(var k = 0; k < entry.keywords.length; k++){
-        var keyword = normalize(entry.keywords[k]);
-        // mot-clé composé de plusieurs mots (ex: "emploi du temps") : on cherche la phrase entière
-        if(keyword.indexOf(' ') !== -1){
-          if(normalized.indexOf(keyword) !== -1) score += 2;
-          continue;
-        }
-        for(var w = 0; w < words.length; w++){
-          if(closeEnough(words[w], keyword)){
-            score += 1;
-            break;
-          }
-        }
-      }
-      if(score > bestScore){
-        bestScore = score;
-        bestReply = entry.reply;
-      }
-    }
-
-    return bestReply || FALLBACK;
-  }
-
-  var messagesEl = document.getElementById('arc-chat-messages');
-  var inputEl = document.getElementById('arc-chat-input');
-  var sendBtn = document.getElementById('arc-chat-send');
-  var quickEl = document.getElementById('arc-chat-quick');
-  var launcher = document.getElementById('arc-chat-launcher');
-  var widgetEl = document.getElementById('arc-chat-widget');
-
-  function addMessage(text, sender){
-    var div = document.createElement('div');
-    div.className = 'arc-chat-msg ' + sender;
-    div.textContent = text;
-    messagesEl.appendChild(div);
-    messagesEl.scrollTop = messagesEl.scrollHeight;
-    return div;
-  }
-
-  function sendMessage(text){
-    if(!text.trim()) return;
-    addMessage(text, 'arc-chat-user');
-    inputEl.value = '';
-    var reply = findReply(text);
-    setTimeout(function(){
-      addMessage(reply, 'arc-chat-bot');
-    }, 300);
-  }
-
-  sendBtn.addEventListener('click', function(){ sendMessage(inputEl.value); });
-  inputEl.addEventListener('keydown', function(e){ if(e.key === 'Enter') sendMessage(inputEl.value); });
-  quickEl.addEventListener('click', function(e){
-    if(e.target.tagName === 'BUTTON'){
-      var key = e.target.getAttribute('data-q');
-      var label = e.target.textContent;
-      addMessage(label, 'arc-chat-user');
-      var reply = findReply(key);
-      setTimeout(function(){ addMessage(reply, 'arc-chat-bot'); }, 300);
-    }
-  });
-  launcher.addEventListener('click', function(){
-    var isOpen = widgetEl.classList.toggle('arc-chat-open');
-    launcher.classList.toggle('arc-chat-open', isOpen);
-    if(isOpen) inputEl.focus();
-  });
-})();
-</script>
+<script src="js/chatbot.js" defer></script>
 <!-- Fin bloc Assistant ARC -->
 
+<script src="js/site.js" defer></script>
+<script src="js/motion.js" defer></script>
 </body>
 </html>
