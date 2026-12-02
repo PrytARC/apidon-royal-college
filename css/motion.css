@@ -1,0 +1,55 @@
+/* ===== Motion : line draw, exploded layers, avant/après, wall to hero ===== */
+
+/* --- Line draw --- */
+.draw-svg{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; z-index:1;}
+.draw-svg *{fill:none; stroke:var(--sky-ink,#236A99); stroke-width:2; vector-effect:non-scaling-stroke; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 1.5s cubic-bezier(.65,0,.35,1);}
+.draw-on .draw-svg *{stroke-dashoffset:0;}
+.pillar,.step,.timeline{position:relative;}
+.timeline .draw-svg *{stroke-width:3;}
+.title-draw{position:relative; display:inline-block;}
+.title-draw svg{position:absolute; left:0; bottom:-.28em; width:100%; height:.45em; overflow:visible; pointer-events:none;}
+.title-draw svg path{fill:none; stroke:var(--sky-ink,#236A99); stroke-width:3; stroke-linecap:round; vector-effect:non-scaling-stroke; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 1.1s .2s cubic-bezier(.65,0,.35,1);}
+.draw-on.title-draw svg path,.draw-on .title-draw svg path{stroke-dashoffset:0;}
+
+/* --- Avant / après --- */
+.ba{position:relative; max-width:980px; margin:40px auto 0; aspect-ratio:16/10; overflow:hidden; background:#0a0a0a; touch-action:pan-y; user-select:none; -webkit-user-select:none; cursor:ew-resize; --pos:50%;}
+.ba picture,.ba img{display:block; width:100%; height:100%; object-fit:cover; pointer-events:none;}
+.ba-after{position:absolute; inset:0; clip-path:inset(0 0 0 var(--pos));}
+.ba-handle{position:absolute; top:0; bottom:0; left:var(--pos); width:44px; margin-left:-22px; display:flex; align-items:center; justify-content:center; background:none; border:0; cursor:ew-resize; padding:0;}
+.ba-handle::before{content:""; position:absolute; top:0; bottom:0; left:50%; width:3px; margin-left:-1.5px; background:#fff; box-shadow:0 0 0 1px rgba(0,0,0,.25);}
+.ba-knob{position:relative; width:44px; height:44px; background:#fff; color:#0a0a0a; border-radius:3px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; letter-spacing:-2px; box-shadow:0 8px 24px -8px rgba(0,0,0,.6);}
+.ba-handle:focus-visible .ba-knob{outline:3px solid var(--sky-ink,#236A99); outline-offset:3px;}
+.ba-tag{position:absolute; bottom:14px; padding:6px 12px; background:rgba(10,10,10,.82); color:#fff; font-weight:800; font-size:12px; letter-spacing:.1em; text-transform:uppercase;}
+.ba-tag.l{left:14px;} .ba-tag.r{right:14px;}
+.ba-hint{text-align:center; margin-top:14px; color:var(--gray-text,#555); font-size:.95rem;}
+.ba.intro .ba-after{transition:clip-path 1.2s cubic-bezier(.65,0,.35,1);} .ba.intro .ba-handle{transition:left 1.2s cubic-bezier(.65,0,.35,1);}
+
+/* --- Exploded layers --- */
+.xl{position:relative; height:280vh;}
+.xl-stick{position:sticky; top:0; height:100vh; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(24px,4vw,64px); align-items:center; max-width:1180px; margin:0 auto; padding:0 24px;}
+.xl-text h2{margin-bottom:16px;}
+.xl-list{list-style:none; padding:0; margin:24px 0 0; display:grid; gap:14px;}
+.xl-list li{display:grid; grid-template-columns:44px 1fr; gap:12px; opacity:.35; transition:opacity .4s;}
+.xl-list li.on{opacity:1;}
+.xl-list b{font-family:var(--display); font-size:1.5rem; color:var(--sky-ink,#236A99);}
+.xl-list strong{display:block;}
+.xl-scene{cursor:grab; touch-action:pan-y; perspective:1400px; height:min(70vh,560px); display:flex; align-items:center; justify-content:center;}
+.xl-stack{position:relative; width:min(100%,460px); aspect-ratio:1/.72; transform-style:preserve-3d; transform:rotateX(calc(var(--rx,0)*1deg)) rotateZ(calc(var(--rz,0)*1deg));}
+.xl-plate{position:absolute; inset:0; overflow:hidden; background:#fff; border:2px solid #0a0a0a; box-shadow:0 30px 50px -30px rgba(0,0,0,.55); transform:translate3d(0,0,calc(var(--z,0)*1px));}
+.xl-plate img,.xl-plate picture{display:block; width:100%; height:100%; object-fit:cover;}
+.xl-plate span{position:absolute; left:0; bottom:0; padding:8px 14px; background:#0a0a0a; color:#fff; font-weight:800; font-size:12px; letter-spacing:.12em; text-transform:uppercase;}
+.xl.static{height:auto;} .xl.static .xl-stick{position:static; height:auto; padding:48px 24px;}
+@media (max-width:860px){.xl{height:240vh;} .xl-stick{grid-template-columns:1fr; align-content:center; gap:12px;} .xl-scene{height:42vh;} .xl-list{display:none;} .xl-text p{display:none;}}
+
+/* --- Wall to hero --- */
+.wall{position:fixed; inset:0; z-index:9000; display:grid; grid-template-columns:repeat(var(--c,6),1fr); grid-auto-rows:1fr; background:#0a0a0a; pointer-events:none;}
+.wall i{display:block; overflow:hidden; border:1px solid #0a0a0a; transform:translate3d(0,0,0); opacity:1; transition:transform 1.1s cubic-bezier(.7,0,.2,1), opacity .9s ease;}
+.wall img{display:block; width:100%; height:100%; object-fit:cover;}
+.wall.go{background:transparent; transition:background .8s ease .2s;}
+.wall.go i{transform:translate3d(var(--dx),var(--dy),0) scale(var(--s,1.6)); opacity:0;}
+
+@media (prefers-reduced-motion:reduce){
+  .draw-svg *,.title-draw svg path{stroke-dashoffset:0!important; transition:none!important;}
+  .ba.intro .ba-after,.ba.intro .ba-handle{transition:none;}
+  .xl-list li{opacity:1;} .wall{display:none;}
+}
