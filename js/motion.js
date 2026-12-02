@@ -88,36 +88,6 @@
     });
   }
 
-  /* ---------- 4. WALL TO HERO ---------- */
-  function wallToHero(){
-    var hero = document.querySelector('.hero-fullbleed');
-    if(!hero || reduce) return;
-    try{ if(sessionStorage.getItem('arcWall')) return; sessionStorage.setItem('arcWall','1'); }catch(e){}
-    var imgs = ['rentree-officielle','ceremonie-cloture-defile','classe-ecriture','atelier-soudure-groupe','fanfare-equipe','bibliotheque-1','salle-informatique','mecanique-moteur-groupe','defile-drapeau-arc','cinema-plein-air','menuiserie-caisse-bois','campus-terrain-basket','semaine-gratitude-cloture','ghana-defile','rassemblement-cour','parcours-combattant-mur-rouge','salon-documentation','troupe-chevaliers-leader'];
-    var small = innerWidth<700; var cols = small?3:6; var rows = small?5:3; var total = cols*rows;
-    var wall = document.createElement('div'); wall.className='wall'; wall.setAttribute('aria-hidden','true'); wall.style.setProperty('--c',cols);
-    var loaded=0, started=false, cx=(cols-1)/2, cy=(rows-1)/2;
-    for(var i=0;i<total;i++){
-      var t=document.createElement('i'); var im=new Image(); im.alt=''; im.decoding='async'; im.src='images/'+imgs[i%imgs.length]+'.webp';
-      var col=i%cols,row=Math.floor(i/cols);
-      var vx=col-cx, vy=row-cy;
-      t.style.setProperty('--dx',(vx*60+(Math.random()*40-20))+'vw'.replace('vw','px'));
-      t.style.setProperty('--dx',(vx*innerWidth*0.35)+'px'); t.style.setProperty('--dy',(vy*innerHeight*0.45)+'px');
-      t.style.setProperty('--s',1.4+Math.random()*.6);
-      t.style.transitionDelay=(Math.hypot(vx,vy)*0.06)+'s';
-      t.appendChild(im); wall.appendChild(t);
-      im.onload=im.onerror=function(){ loaded++; if(loaded>=total) start(); };
-    }
-    document.body.appendChild(wall);
-    document.documentElement.style.overflow='hidden';
-    function start(){ if(started) return; started=true;
-      setTimeout(function(){ wall.classList.add('go'); },650);
-      setTimeout(done,2200);
-    }
-    function done(){ if(wall.parentNode) wall.parentNode.removeChild(wall); document.documentElement.style.overflow=''; }
-    setTimeout(start,1500); wall.addEventListener('click',done);
-  }
-
-  function init(){ lineDraw(); beforeAfter(); exploded(); wallToHero(); }
+  function init(){ lineDraw(); beforeAfter(); exploded(); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
