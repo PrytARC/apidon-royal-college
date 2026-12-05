@@ -93,13 +93,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--sky-ink); outline:3px
 .form-error{background:#FBEEEF; color:#7d1222; border:1px solid #A6192E;}
 .form-error a{color:#7d1222; font-weight:700;}
 
-/* ---- Bandeau de consentement ---- */
-#consent-banner{position:fixed; left:16px; bottom:16px; z-index:9990; width:min(360px,calc(100vw - 32px)); background:var(--ink); color:#fff; padding:18px 18px 14px; border-radius:var(--r); box-shadow:0 18px 50px rgba(0,0,0,.4); font-size:14.5px; line-height:1.5;}
-#consent-banner p{margin:0 0 12px; max-width:none;}
-#consent-banner .consent-actions{display:flex; gap:10px; margin-bottom:10px;}
-#consent-banner button{flex:1; padding:11px 12px; font-weight:800; font-size:14px; cursor:pointer; border-radius:var(--r); border:2px solid #fff; background:transparent; color:#fff; font-family:inherit;}
-#consent-banner button[data-c="yes"]{background:#fff; color:var(--ink);}
-#consent-banner a{color:#cfe6f6; font-size:13px;}
+/* ---- Bandeau de consentement : barre fine pleine largeur ---- */
+#consent-banner{position:fixed; left:0; right:0; bottom:0; z-index:9990; background:#fff; color:var(--ink); border-top:1px solid var(--gray-line); box-shadow:0 -10px 30px -18px rgba(10,10,10,.35); padding:12px max(20px,calc((100vw - 1180px)/2)); display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px; font-size:14px; line-height:1.45;}
+#consent-banner p{margin:0; flex:1 1 360px; max-width:none; font-size:14px;}
+#consent-banner a{order:2; color:var(--sky-ink); font-size:13px; font-weight:700; text-decoration:underline; text-underline-offset:3px;}
+#consent-banner .consent-actions{order:3; display:flex; gap:10px; margin:0;}
+#consent-banner button{padding:9px 20px; font-weight:800; font-size:13.5px; cursor:pointer; border-radius:var(--r); border:2px solid var(--sky-ink); background:transparent; color:var(--sky-ink); font-family:inherit;}
+#consent-banner button[data-c="yes"]{background:var(--sky-ink); color:#fff;}
+@media (max-width:640px){#consent-banner{padding:10px 14px; gap:6px 12px; font-size:12.5px;} #consent-banner p{flex-basis:100%; font-size:12.5px;} #consent-banner .consent-actions{margin-left:auto;} #consent-banner button{padding:7px 16px;}}
 
 /* ---- Page légale ---- */
 .legal{max-width:820px; margin:0 auto; padding:72px 24px 96px;}
@@ -209,3 +210,26 @@ header.menu-open .mobile-only-cta,.tab-btn.active,.subnav a.current,.ps-cta,.pro
 .memo-poster span{position:absolute; left:0; right:0; bottom:0; padding:6px; font-size:11px; font-weight:700; text-align:center; color:#fff; background:rgba(15,42,63,.85);}
 @media (max-width:820px){.memo-entry{grid-template-columns:1fr;} .memo-posters{order:2;} .memo-poster{width:46%;}}
 .page-hero:has(+ section .memo-page){padding-bottom:10px !important;}
+body:has(#consent-banner) #arc-chat-widget,body:has(#consent-banner) .wa-float{bottom:84px !important;}
+@media (max-width:640px){body:has(#consent-banner) #arc-chat-widget,body:has(#consent-banner) .wa-float{bottom:120px !important;}}
+/* Cartes à photo de fond : le <picture> doit remplir la carte, sinon l'image fait 0 px de haut */
+.prog-card.photo picture{position:absolute; inset:0; display:block; z-index:0;}
+.prog-card.photo{position:relative; overflow:hidden;}
+.prog-card.photo::after{background:linear-gradient(180deg, rgba(10,15,20,0) 20%, rgba(10,15,20,.88) 100%) !important;}
+.prog-card.photo h4,.prog-card.photo p{text-shadow:0 1px 8px rgba(0,0,0,.6);}
+@media (max-width:820px){.doc-grid[style*="repeat(3"]{grid-template-columns:1fr !important;}}
+@media (min-width:821px) and (max-width:1000px){.doc-grid[style*="repeat(3"]{grid-template-columns:repeat(2,1fr) !important;}}
+.testimonial-card{min-width:0;}
+
+/* ---- Cibles tactiles confortables sur téléphone et tablette ---- */
+@media (max-width:1024px){
+  footer a{display:inline-flex; align-items:center; min-height:44px;}
+  footer .social-icon{width:44px; height:44px;}
+  .burger,.theme-toggle,.logo{min-width:44px; min-height:44px;}
+  .burger{display:inline-flex; align-items:center; justify-content:center;}
+  #consent-banner button{min-height:42px;}
+  .banner-close,.top-banner button,[class*="banner"] button{min-width:44px; min-height:44px;}
+}
+.rail-discipline,.rail-rigueur,.rail-humilite,.word{font-size:12px !important;}
+.closing .container{display:flex; flex-direction:column; align-items:center; text-align:center; gap:18px;}
+.closing h2{margin:0;}

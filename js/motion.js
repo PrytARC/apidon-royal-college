@@ -90,4 +90,12 @@
 
   function init(){ lineDraw(); beforeAfter(); exploded(); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+
+  /* Filet de sécurité : rien ne reste invisible en attendant une animation */
+  (function(){
+    var t=false;
+    function sweep(){ t=false; var h=window.innerHeight*1.1; document.querySelectorAll('.reveal:not(.in)').forEach(function(e){ var r=e.getBoundingClientRect(); if(r.top<h && r.bottom>-200){ e.classList.add('in'); } }); }
+    function req(){ if(!t){ t=true; requestAnimationFrame(sweep); } }
+    window.addEventListener('scroll',req,{passive:true}); window.addEventListener('resize',req); window.addEventListener('load',req); setTimeout(req,600); setTimeout(req,1800);
+  })();
 })();
